@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fitness Gym - Blogs</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- 1. VARIABLES & RESET --- */
+        :root {
+            --primary-red: #FF3B30;
+            --text-dark: #1D1D1D;
+            --text-grey: #555555;
+            --white: #ffffff;
+            --bg-light: #F9F9F9;
+            --font-main: 'Open Sans', sans-serif;
+            --card-radius: 12px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-main);
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        ul { list-style: none; }
+        img { display: block; width: 100%; height: auto; }
+
+        /* --- 2. COMMON UTILITIES --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- 3. HEADER --- */
+        header {
+            background: var(--white);
+            padding: 20px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .nav-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo-img {
+            width: 40px;
+            height: 40px;
+            background: #000;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #d4af37;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-menu a {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+        .nav-menu a:hover, .nav-menu a.active { color: var(--primary-red); }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .search-pill {
+            background: #fff;
+            border: 1px solid #eee;
+            border-radius: 20px;
+            padding: 5px 15px;
+            display: flex;
+            align-items: center;
+            width: 200px;
+        }
+        .search-pill input {
+            border: none;
+            outline: none;
+            width: 100%;
+            font-family: inherit;
+        }
+        
+        .user-icon img {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        /* --- 4. BLOG PAGE SPECIFIC --- */
+        .blog-section {
+            margin-top: 100px; /* Header Offset */
+            margin-bottom: 80px;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .page-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #000;
+            margin-bottom: 10px;
+        }
+
+        .page-subtitle {
+            font-size: 1.1rem;
+            color: var(--text-dark);
+            font-weight: 400;
+        }
+
+        /* Blog Block Layout */
+        .blog-block {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center; /* Vertically center content */
+            margin-bottom: 60px;
+        }
+
+        /* Image Styling */
+        .blog-img-box {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            background: #eee;
+            height: 350px;
+        }
+
+        .blog-img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Text Content Styling */
+        .blog-content {
+            padding: 10px;
+        }
+
+        .blog-item {
+            margin-bottom: 40px;
+        }
+
+        .blog-item h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #000;
+        }
+
+        .blog-item p {
+            color: var(--text-grey);
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+
+        /* Middle Text Section */
+        .middle-text-section {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 60px;
+        }
+
+        .middle-heading {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #000;
+        }
+
+        .middle-sub {
+            font-size: 1.1rem;
+            color: var(--text-dark);
+            font-weight: 400;
+        }
+
+        /* --- 5. FOOTER --- */
+        footer {
+            background: #f4f4f4;
+            color: #333;
+            padding: 60px 0 20px;
+            font-size: 0.9rem;
+            border-top: 1px solid #ddd;
+        }
+
+        .footer-top {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h4 { color: #000; margin-bottom: 20px; font-size: 1.1rem; font-weight: 700; }
+        .footer-col ul li { margin-bottom: 12px; }
+        .footer-col ul li a:hover { color: var(--primary-red); }
+
+        .logo-footer {
+             display: flex;
+             align-items: center;
+             gap: 10px;
+             font-weight: 800;
+             font-size: 1.5rem;
+             margin-bottom: 15px;
+        }
+
+        .social-icons a {
+            display: inline-flex;
+            width: 30px;
+            height: 30px;
+            color: #000;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+        .social-icons a:hover { color: var(--primary-red); }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+            color: #666;
+            font-size: 0.8rem;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 992px) {
+            .nav-menu, .search-pill { display: none; }
+            .blog-block { grid-template-columns: 1fr; gap: 30px; }
+            .blog-img-box { height: 250px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container nav-wrapper">
+            <div class="logo">
+                <div class="logo-img"><i class="fas fa-dumbbell"></i></div>
+                <span>FIT<span style="color:var(--primary-red)">NESS</span></span>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="index.html">Home</a>
+                <a href="programs.html">Programs</a>
+                <a href="tracking.html">Tracking</a>
+                <a href="subscription.html">Subscriptions</a>
+                <a href="#" class="active">Blogs</a>
+                <a href="contact.html">Contact Us</a>
+            </nav>
+
+            <div class="header-right">
+                <div class="search-pill">
+                    <input type="text" placeholder="Search programs...">
+                    <i class="fas fa-search" style="color:#999"></i>
+                </div>
+                <div class="user-icon">
+                    <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="User">
+                </div>
+                <i class="far fa-heart" style="cursor:pointer;"></i>
+                <i class="fas fa-bell" style="cursor:pointer;"></i>
+            </div>
+        </div>
+    </header>
+
+    <div class="container blog-section">
+        
+        <div class="page-header">
+            <h1 class="page-title">Our Fitness Blogs</h1>
+            <div class="page-subtitle">Fitness & Health Insights</div>
+        </div>
+
+        <div class="blog-block">
+            <div class="blog-img-box">
+                <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Healthy Food">
+            </div>
+            
+            <div class="blog-content">
+                <div class="blog-item">
+                    <h3>Top 5 Nutrition Tips for Faster Recovery</h3>
+                    <p>Fuel your body the right way! Learn how balanced meals and proper hydration can speed up recovery and support muscle growth.</p>
+                </div>
+                
+                <div class="blog-item">
+                    <h3>10-Minute Workouts for Busy Professionals</h3>
+                    <p>No time? No problem. Try these short, high-impact routines you can do anywhere to burn calories and boost stamina.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="middle-text-section">
+            <div class="middle-heading">Tips, guides, and motivation to keep you moving strong.</div>
+            <div class="middle-sub">How to Use Wearables to Improve Performance</div>
+        </div>
+
+        <div class="blog-block">
+            <div class="blog-img-box">
+                <img src="https://images.unsplash.com/photo-1576678927484-cc907957088c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Fitness App Tracking">
+            </div>
+            
+            <div class="blog-content">
+                <div class="blog-item">
+                    <h3>Top 5 Fitness Apps to Track Your Progress in 2025”</h3>
+                    
+                    <p style="margin-bottom: 20px;">1.From tracking heart rate to sleep cycles, discover how wearables can help maximize your training efficiency.</p>
+                    
+                    <p>2.Tracking your progress helps you stay accountable and visualize your journey. Even small improvements like an extra rep or faster mile can be powerful motivators.</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-col">
+                    <div class="logo-footer">
+                        <div class="logo-img"><i class="fas fa-dumbbell" style="color:#d4af37"></i></div>
+                        <span style="color:white; font-size:1.5rem; font-weight:800; color:#000;">FIT<span style="color:var(--primary-red)">NESS</span></span>
+                    </div>
+                    
+                    <div class="social-icons" style="margin-top:20px;">
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-google"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>About Us</h4>
+                    <ul>
+                        <li><a href="#">Who We Are</a></li>
+                        <li><a href="#">Our Mission</a></li>
+                        <li><a href="#">How It Works</a></li>
+                        <li><a href="#">Success</a></li>
+                        <li><a href="#">Courses</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#">Browse</a></li>
+                        <li><a href="#">Packages</a></li>
+                        <li><a href="#">Categories</a></li>
+                        <li><a href="#">Support</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Feature</h4>
+                    <ul>
+                         <li><a href="#">HIIT</a></li>
+                         <li><a href="#">Strength Yoga</a></li>
+                         <li><a href="#">Cardio</a></li>
+                         <li><a href="#">Cycling</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact & Social</h4>
+                    <p>123 saik Street, Chennai, TN</p>
+                    <p>+91-7867980-688</p>
+                    <p>Fitness@fitnesscenter.com</p>
+                    <h4 style="margin-top:20px;">Follow Us On:</h4>
+                    <div class="social-icons">
+                         <a href="#"><i class="fab fa-youtube"></i></a>
+                         <a href="#"><i class="fab fa-google"></i></a>
+                         <a href="#"><i class="fab fa-facebook"></i></a>
+                         <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2025 Fitness center. All rights reserved.<br>
+                Terms & Conditions | Privacy Policy
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

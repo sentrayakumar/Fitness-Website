@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fitness Gym - Subscriptions</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- 1. VARIABLES & RESET --- */
+        :root {
+            --primary-red: #FF3B30;
+            --primary-blue: #3b82f6; /* For Premium Card Text */
+            --text-dark: #1D1D1D;
+            --text-grey: #666666;
+            --white: #ffffff;
+            --bg-light: #F9F9F9;
+            --font-main: 'Open Sans', sans-serif;
+            --card-radius: 12px;
+            --shadow: 0 4px 20px rgba(0,0,0,0.06);
+            --success-green: #4CD964;
+            --error-red: #FF3B30;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-main);
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        ul { list-style: none; }
+        img { display: block; width: 100%; height: auto; }
+
+        /* --- 2. COMMON UTILITIES --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        /* --- 3. HEADER (EXACT COPY) --- */
+        header {
+            background: var(--white);
+            padding: 20px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .nav-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo-img {
+            width: 40px;
+            height: 40px;
+            background: #000;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #d4af37;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-menu a {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+        /* Subscriptions link active color */
+        .nav-menu a:hover, .nav-menu a.active { color: var(--primary-red); }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .search-pill {
+            background: #fff;
+            border: 1px solid #eee;
+            border-radius: 20px;
+            padding: 5px 15px;
+            display: flex;
+            align-items: center;
+            width: 200px;
+        }
+        .search-pill input {
+            border: none;
+            outline: none;
+            width: 100%;
+            font-family: inherit;
+        }
+        
+        .user-icon img {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        /* --- 4. SUBSCRIPTION CONTENT --- */
+        .subscription-hero {
+            margin-top: 100px;
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .page-title {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #000;
+        }
+
+        /* PRICING CARDS SECTION */
+        .pricing-section {
+            margin-bottom: 80px;
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            align-items: flex-start;
+        }
+
+        .pricing-card {
+            background: var(--white);
+            padding: 40px 30px;
+            border-radius: var(--card-radius);
+            box-shadow: var(--shadow);
+            text-align: center;
+            position: relative;
+            transition: transform 0.3s;
+        }
+
+        .pricing-card:hover { transform: translateY(-5px); }
+
+        /* Card Typography */
+        .plan-title {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #000;
+        }
+
+        .plan-price {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: var(--text-dark);
+        }
+
+        /* Plan Tag Buttons (Pill shape) */
+        .plan-tag {
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 20px;
+            color: white;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 30px;
+        }
+
+        /* Lists inside cards */
+        .plan-features {
+            text-align: left;
+            margin-bottom: 30px;
+            padding-left: 10px;
+        }
+
+        .plan-features li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 12px;
+            font-size: 0.9rem;
+            color: #444;
+        }
+
+        /* Icons */
+        .icon-check {
+            color: var(--white);
+            background: var(--success-green);
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.6rem;
+            flex-shrink: 0;
+        }
+
+        .icon-cross {
+            color: var(--white);
+            background: var(--error-red);
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.6rem;
+            flex-shrink: 0;
+        }
+
+        /* Action Buttons */
+        .card-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .btn-subscribe {
+            background: var(--primary-red);
+            color: white;
+            flex-grow: 1;
+            font-size: 0.9rem;
+        }
+        .btn-subscribe:hover { background: #d32f2f; }
+
+        .btn-view-detail {
+            background: transparent;
+            border: 1px solid #ccc;
+            color: #666;
+            font-size: 0.8rem;
+            padding: 10px 15px;
+        }
+        .btn-view-detail:hover { border-color: #999; color: #333; }
+
+
+        /* SPECIFIC CARD STYLES */
+        /* Basic Plan */
+        .pricing-card.basic .plan-tag { background: #000; }
+        
+        /* Premium Plan */
+        .pricing-card.premium {
+            transform: scale(1.02); /* Slightly larger */
+            z-index: 2;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+        .pricing-card.premium .plan-price { color: var(--primary-blue); font-size: 1.4rem; }
+        .pricing-card.premium .plan-tag { background: var(--primary-blue); }
+
+        /* Standard Plan */
+        .pricing-card.standard .plan-price { color: var(--primary-red); }
+        .pricing-card.standard .plan-tag { background: var(--primary-red); }
+
+
+        /* DETAILED COMPARISON SECTION */
+        .details-section {
+            margin-bottom: 80px;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .detail-col {
+            text-align: center;
+        }
+
+        .detail-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 30px;
+            color: #000;
+        }
+
+        .detail-list {
+            display: flex;
+            flex-direction: column;
+            gap: 30px; /* Spacing between rows */
+            padding: 0 20px;
+        }
+
+        .detail-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            text-align: left;
+            font-size: 1rem;
+            color: #333;
+        }
+
+        /* Larger Check Icon for Details Section */
+        .big-check {
+            width: 24px;
+            height: 24px;
+            background: var(--success-green);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            flex-shrink: 0;
+        }
+
+        /* --- 5. FOOTER (EXACT COPY) --- */
+        footer {
+            background: #f4f4f4;
+            color: #333;
+            padding: 60px 0 20px;
+            font-size: 0.9rem;
+            border-top: 1px solid #ddd;
+        }
+
+        .footer-top {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h4 { color: #000; margin-bottom: 20px; font-size: 1.1rem; font-weight: 700; }
+        .footer-col ul li { margin-bottom: 12px; }
+        .footer-col ul li a:hover { color: var(--primary-red); }
+
+        .logo-footer {
+             display: flex;
+             align-items: center;
+             gap: 10px;
+             font-weight: 800;
+             font-size: 1.5rem;
+             margin-bottom: 15px;
+        }
+
+        .social-icons a {
+            display: inline-flex;
+            width: 30px;
+            height: 30px;
+            color: #000;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+        .social-icons a:hover { color: var(--primary-red); }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+            color: #666;
+            font-size: 0.8rem;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 992px) {
+            .nav-menu, .search-pill { display: none; }
+            .pricing-card.premium { transform: scale(1); }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container nav-wrapper">
+            <div class="logo">
+                <div class="logo-img"><i class="fas fa-dumbbell"></i></div>
+                <span>FIT<span style="color:var(--primary-red)">NESS</span></span>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="index.html">Home</a>
+                <a href="programs.html">Programs</a>
+                <a href="tracking.html">Tracking</a>
+                <a href="#" class="active">Subscriptions</a>
+                <a href="Blog.html">Blogs</a>
+                <a href="Condact Page.html">Contact Us</a>
+            </nav>
+
+            <div class="header-right">
+                <div class="search-pill">
+                    <input type="text" placeholder="Search programs...">
+                    <i class="fas fa-search" style="color:#999"></i>
+                </div>
+                <div class="user-icon">
+                    <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="User">
+                </div>
+                <i class="far fa-heart" style="cursor:pointer;"></i>
+                <i class="fas fa-bell" style="cursor:pointer;"></i>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        
+        <section class="subscription-hero">
+            <h1 class="page-title">Subscription</h1>
+        </section>
+
+        <section class="pricing-section">
+            <div class="pricing-grid">
+                
+                <div class="pricing-card basic">
+                    <h3 class="plan-title">Basic Plan</h3>
+                    <div class="plan-price">$7/Mon</div>
+                    <div class="plan-tag">No Free Trail</div>
+                    
+                    <ul class="plan-features">
+                        <li><div class="icon-check"><i class="fas fa-check"></i></div> Limited Access only</li>
+                        <li><div class="icon-cross"><i class="fas fa-times"></i></div> Group challenges</li>
+                        <li><div class="icon-cross"><i class="fas fa-times"></i></div> All Resources</li>
+                        <li><div class="icon-cross"><i class="fas fa-times"></i></div> Nutrition tracking</li>
+                        <li><div class="icon-cross"><i class="fas fa-times"></i></div> Trainer support</li>
+                    </ul>
+
+                    <div class="card-actions">
+                        <button class="btn btn-subscribe">Subscribe Now</button>
+                        <button class="btn btn-view-detail">View detail</button>
+                    </div>
+                </div>
+
+                <div class="pricing-card premium">
+                    <h3 class="plan-title">Premium Plan</h3>
+                    <div class="plan-price">$39/Mon</div>
+                    <div class="plan-tag">14 Days Free Trail</div>
+                    
+                    <ul class="plan-features">
+                        <li><div class="icon-check"><i class="fas fa-check"></i></div> Access to advanced workouts</li>
+                        <li><div class="icon-check"><i class="fas fa-check"></i></div> Group challenges</li>
+                        <li><div class="icon-check"><i class="fas fa-check"></i></div> All Resources</li>
+                        <li><div class="icon-check"><i class="fas fa-check"></i></div> Nutrition tracking</li>
+                        <li><div class="icon-check"><i class="fas fa-check"></i></div> Trainer support</li>
+                    </ul>
+
+                    <div class="card-actions">
+                        <button class="btn btn-subscribe">Subscribe Now</button>
+                        <button class="btn btn-view-detail">View detail</button>
+                    </div>
+                </div>
+
+                <div class="pricing-card standard">
+                    <h3 class="plan-title">Standard Plan</h3>
+                    <div class="plan-price">$19/Mon</div>
+                    <div class="plan-tag">7 Days Free Trail</div>
+                    
+                    <ul class="plan-features">
+                        <li><div class="icon-check"><i class="fas fa-check"></i></div> Access to advanced workouts</li>
+                        <li><div class="icon-check"><i class="fas fa-check"></i></div> Group challenges</li>
+                        <li><div class="icon-cross"><i class="fas fa-times"></i></div> All Resources</li>
+                        <li><div class="icon-cross"><i class="fas fa-times"></i></div> Nutrition tracking</li>
+                        <li><div class="icon-cross"><i class="fas fa-times"></i></div> Trainer support</li>
+                    </ul>
+
+                    <div class="card-actions">
+                        <button class="btn btn-subscribe">Subscribe Now</button>
+                        <button class="btn btn-view-detail">View detail</button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <section class="details-section">
+            <div class="details-grid">
+                
+                <div class="detail-col">
+                    <h3 class="detail-title">Basic Plan details</h3>
+                    <div class="detail-list">
+                        <div class="detail-item">
+                            <div class="big-check"><i class="fas fa-check"></i></div>
+                            <span>Limited (Beginner only)</span>
+                        </div>
+                        <div class="detail-item">
+                            <div class="big-check"><i class="fas fa-check"></i></div>
+                            <span>10 Videos</span>
+                        </div>
+                        <div class="detail-item">
+                            <div class="big-check"><i class="fas fa-check"></i></div>
+                            <span>Mobile Only</span>
+                        </div>
+                        <div class="detail-item">
+                            <div class="big-check"><i class="fas fa-check"></i></div>
+                            <span>₹199/month</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="detail-col">
+                    <h3 class="detail-title">Premium Plan details</h3>
+                    <div class="detail-list">
+                        <div class="detail-item">
+                            <div class="big-check"><i class="fas fa-check"></i></div>
+                            <span>Basic to Intermediate</span>
+                        </div>
+                        <div class="detail-item">
+                            <div class="big-check"><i class="fas fa-check"></i></div>
+                            <span>20+ Videos</span>
+                        </div>
+                        <div class="detail-item">
+                            <div class="big-check"><i class="fas fa-check"></i></div>
+                            <span>Mobile Only</span>
+                        </div>
+                        <div class="detail-item">
+                            <div class="big-check"><i class="fas fa-check"></i></div>
+                            <span>₹499/month</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="detail-col">
+                    <h3 class="detail-title">Standard Plan details</h3>
+                    <div class="detail-list">
+                        <div class="detail-item">
+                            <div class="big-check"><i class="fas fa-check"></i></div>
+                            <span>Full Access (All levels)</span>
+                        </div>
+                        <div class="detail-item">
+                            <div class="big-check"><i class="fas fa-check"></i></div>
+                            <span>200+ HD Tutorials</span>
+                        </div>
+                        <div class="detail-item">
+                            <div class="big-check"><i class="fas fa-check"></i></div>
+                            <span>Mobile + Web</span>
+                        </div>
+                        <div class="detail-item">
+                            <div class="big-check"><i class="fas fa-check"></i></div>
+                            <span>₹999/month</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-col">
+                    <div class="logo-footer">
+                        <div class="logo-img"><i class="fas fa-dumbbell" style="color:#d4af37"></i></div>
+                        <span style="color:white; font-size:1.5rem; font-weight:800; color:#000;">FIT<span style="color:var(--primary-red)">NESS</span></span>
+                    </div>
+                    
+                    <div class="social-icons" style="margin-top:20px;">
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-google"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>About Us</h4>
+                    <ul>
+                        <li><a href="#">Who We Are</a></li>
+                        <li><a href="#">Our Mission</a></li>
+                        <li><a href="#">How It Works</a></li>
+                        <li><a href="#">Success</a></li>
+                        <li><a href="#">Courses</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#">Browse</a></li>
+                        <li><a href="#">Packages</a></li>
+                        <li><a href="#">Categories</a></li>
+                        <li><a href="#">Support</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Feature</h4>
+                    <ul>
+                         <li><a href="#">HIIT</a></li>
+                         <li><a href="#">Strength Yoga</a></li>
+                         <li><a href="#">Cardio</a></li>
+                         <li><a href="#">Cycling</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact & Social</h4>
+                    <p>123 saik Street, Chennai, TN</p>
+                    <p>+91-7867980-688</p>
+                    <p>Fitness@fitnesscenter.com</p>
+                    <h4 style="margin-top:20px;">Follow Us On:</h4>
+                    <div class="social-icons">
+                         <a href="#"><i class="fab fa-youtube"></i></a>
+                         <a href="#"><i class="fab fa-google"></i></a>
+                         <a href="#"><i class="fab fa-facebook"></i></a>
+                         <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2025 Fitness center. All rights reserved.<br>
+                Terms & Conditions | Privacy Policy
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fitness Gym - Programs</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- 1. VARIABLES & RESET (SAME AS HOME) --- */
+        :root {
+            --primary-red: #FF3B30;
+            --text-dark: #1D1D1D;
+            --text-grey: #666666;
+            --white: #ffffff;
+            --bg-light: #F9F9F9;
+            --font-main: 'Open Sans', sans-serif;
+            --card-radius: 12px;
+            --shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-main);
+            color: var(--text-dark);
+            background-color: var(--bg-light); /* Light BG for this page */
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        ul { list-style: none; }
+        img { display: block; width: 100%; height: auto; }
+
+        /* --- 2. COMMON UTILITIES --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            padding: 10px 25px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+
+        /* --- 3. HEADER (EXACT COPY) --- */
+        header {
+            background: var(--white);
+            padding: 20px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .nav-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo-img {
+            width: 40px;
+            height: 40px;
+            background: #000;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #d4af37;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-menu a {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+        .nav-menu a:hover, .nav-menu a.active { color: var(--primary-red); }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .search-pill {
+            background: #fff;
+            border: 1px solid #eee;
+            border-radius: 20px;
+            padding: 5px 15px;
+            display: flex;
+            align-items: center;
+            width: 200px;
+        }
+        .search-pill input {
+            border: none;
+            outline: none;
+            width: 100%;
+            font-family: inherit;
+        }
+        
+        .user-icon img {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        /* --- 4. PROGRAMS PAGE LAYOUT --- */
+        .page-wrapper {
+            display: flex;
+            margin-top: 80px; /* Header offset */
+            min-height: 100vh;
+        }
+
+        /* Left Sidebar with Background Image */
+        .sidebar-filter {
+            width: 300px;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            flex-shrink: 0;
+            position: relative;
+        }
+
+        .filter-header {
+            background: var(--white);
+            color: var(--text-dark);
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        /* Main Content Area */
+        .main-content {
+            flex-grow: 1;
+            padding: 40px;
+        }
+
+        .programs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        /* Program Card Design from Image */
+        .prog-card {
+            background: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .prog-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .prog-img-box {
+            position: relative;
+            height: 200px;
+        }
+
+        .prog-img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .heart-icon {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: var(--primary-red);
+            color: white;
+            width: 25px;
+            height: 25px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+        }
+
+        .prog-info {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .prog-title {
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+            color: #000;
+        }
+
+        .prog-meta {
+            font-size: 0.85rem;
+            color: #555;
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .prog-trainer {
+            color: var(--primary-red);
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .prog-price {
+            color: var(--primary-red);
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .btn-subscribe {
+            background: #000;
+            color: white;
+            width: 100%;
+            padding: 10px;
+            border-radius: 20px; /* Rounded pill shape as per design */
+            text-align: center;
+            font-size: 0.9rem;
+            margin-top: auto;
+        }
+        
+        .btn-subscribe:hover {
+            background: #333;
+        }
+
+        /* --- 5. FOOTER (EXACT COPY) --- */
+        footer {
+            background: #f4f4f4; /* Light footer background as per your image bottom part */
+            color: #333;
+            padding: 60px 0 20px;
+            font-size: 0.9rem;
+            margin-top: 0;
+            border-top: 1px solid #ddd;
+        }
+
+        .footer-top {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h4 { color: #000; margin-bottom: 20px; font-size: 1.1rem; font-weight: 700; }
+        .footer-col ul li { margin-bottom: 12px; }
+        .footer-col ul li a:hover { color: var(--primary-red); }
+
+        .logo-footer {
+             display: flex;
+             align-items: center;
+             gap: 10px;
+             font-weight: 800;
+             font-size: 1.5rem;
+             margin-bottom: 15px;
+        }
+
+        .social-icons a {
+            display: inline-flex;
+            width: 30px;
+            height: 30px;
+            color: #000;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+        .social-icons a:hover { color: var(--primary-red); }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+            color: #666;
+            font-size: 0.8rem;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 992px) {
+            .nav-menu, .search-pill { display: none; }
+            .page-wrapper { flex-direction: column; }
+            .sidebar-filter { width: 100%; height: 200px; }
+            .main-content { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container nav-wrapper">
+            <div class="logo">
+                <div class="logo-img"><i class="fas fa-dumbbell"></i></div>
+                <span>FIT<span style="color:var(--primary-red)">NESS</span></span>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="index.html">Home</a>
+                <a href="#" class="active">Programs</a>
+                <a href="#">Tracking</a>
+                <a href="subscription.html">Subscriptions</a>
+                <a href="Blog.html">Blogs</a>
+                <a href="Condact Page.html">Contact Us</a>
+            </nav>
+
+            <div class="header-right">
+                <div class="search-pill">
+                    <input type="text" placeholder="Search programs...">
+                    <i class="fas fa-search" style="color:#999"></i>
+                </div>
+                <div class="user-icon">
+                    <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="User">
+                </div>
+                <i class="far fa-heart" style="cursor:pointer;"></i>
+                <i class="fas fa-bell" style="cursor:pointer;"></i>
+            </div>
+        </div>
+    </header>
+
+    <div class="page-wrapper">
+        
+        <aside class="sidebar-filter">
+            <div class="filter-header">
+                <i class="fas fa-filter"></i> Filter Categories
+            </div>
+            </aside>
+
+        <main class="main-content">
+            <div class="programs-grid">
+                
+                <div class="prog-card">
+                    <div class="prog-img-box">
+                        <div class="heart-icon"><i class="far fa-heart"></i></div>
+                        <img src="https://images.unsplash.com/photo-1639496908204-6f949b0f46e1?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="HIIT">
+                    </div>
+                    <div class="prog-info">
+                        <div class="prog-title">HIIT Fitness</div>
+                        <span class="prog-meta">6 weeks</span>
+                        <span class="prog-meta">Daily 1hour session</span>
+                        <div class="prog-trainer">Trainer : Thompson</div>
+                        <div class="prog-price">Rupees:2500/Month</div>
+                        <button class="btn btn-subscribe">Subscribe</button>
+                    </div>
+                </div>
+
+                <div class="prog-card">
+                    <div class="prog-img-box">
+                        <div class="heart-icon"><i class="far fa-heart"></i></div>
+                        <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=500&q=60" alt="Personal">
+                    </div>
+                    <div class="prog-info">
+                        <div class="prog-title">Personal training</div>
+                        <span class="prog-meta">6 weeks</span>
+                        <span class="prog-meta">Daily 1hour session</span>
+                        <div class="prog-trainer">Trainer : Martine</div>
+                        <div class="prog-price">Rupees:2500/Month</div>
+                        <button class="btn btn-subscribe">Subscribe</button>
+                    </div>
+                </div>
+
+                <div class="prog-card">
+                    <div class="prog-img-box">
+                        <div class="heart-icon"><i class="far fa-heart"></i></div>
+                        <img src="https://images.unsplash.com/photo-1529693662653-9d480530a697?q=80&w=1331&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Corporate">
+                    </div>
+                    <div class="prog-info">
+                        <div class="prog-title">Corporate wellness</div>
+                        <span class="prog-meta">6 weeks</span>
+                        <span class="prog-meta">Daily 1hour session</span>
+                        <div class="prog-trainer">Trainer : Catherine</div>
+                        <div class="prog-price">Rupees:2500/Month</div>
+                        <button class="btn btn-subscribe">Subscribe</button>
+                    </div>
+                </div>
+
+                <div class="prog-card">
+                    <div class="prog-img-box">
+                        <div class="heart-icon"><i class="far fa-heart"></i></div>
+                        <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=500&q=60" alt="Nutrition">
+                    </div>
+                    <div class="prog-info">
+                        <div class="prog-title">Nutrition Program</div>
+                        <span class="prog-meta">6 weeks</span>
+                        <span class="prog-meta">Daily 1hour session</span>
+                        <div class="prog-trainer">Trainer : David</div>
+                        <div class="prog-price">Rupees:2500/Month</div>
+                        <button class="btn btn-subscribe">Subscribe</button>
+                    </div>
+                </div>
+
+                <div class="prog-card">
+                    <div class="prog-img-box">
+                        <div class="heart-icon"><i class="far fa-heart"></i></div>
+                        <img src="https://plus.unsplash.com/premium_photo-1726614221153-54c6e495af60?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Cardio">
+                    </div>
+                    <div class="prog-info">
+                        <div class="prog-title">Cardio program</div>
+                        <span class="prog-meta">6 weeks</span>
+                        <span class="prog-meta">Daily 1hour session</span>
+                        <div class="prog-trainer">Trainer : Catherine</div>
+                        <div class="prog-price">Rupees:2500/Month</div>
+                        <button class="btn btn-subscribe">Subscribe</button>
+                    </div>
+                </div>
+
+                <div class="prog-card">
+                    <div class="prog-img-box">
+                        <div class="heart-icon"><i class="far fa-heart"></i></div>
+                        <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=500&q=60" alt="Healthcare">
+                    </div>
+                    <div class="prog-info">
+                        <div class="prog-title">Healthcare program</div>
+                        <span class="prog-meta">6 weeks</span>
+                        <span class="prog-meta">Daily 1hour session</span>
+                        <div class="prog-trainer">Trainer : Andrew</div>
+                        <div class="prog-price">Rupees:2500/Month</div>
+                        <button class="btn btn-subscribe">Subscribe</button>
+                    </div>
+                </div>
+
+                <div class="prog-card">
+                    <div class="prog-img-box">
+                        <div class="heart-icon"><i class="far fa-heart"></i></div>
+                        <img src="https://plus.unsplash.com/premium_photo-1726403421924-eeb265f8c57a?q=80&w=1171&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Weight Loss">
+                    </div>
+                    <div class="prog-info">
+                        <div class="prog-title">Weight loss program</div>
+                        <span class="prog-meta">6 weeks</span>
+                        <span class="prog-meta">Daily 1hour session</span>
+                        <div class="prog-trainer">Trainer : Thompson</div>
+                        <div class="prog-price">Rupees:2500/Month</div>
+                        <button class="btn btn-subscribe">Subscribe</button>
+                    </div>
+                </div>
+
+                <div class="prog-card">
+                    <div class="prog-img-box">
+                        <div class="heart-icon"><i class="far fa-heart"></i></div>
+                        <img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=500&q=60" alt="Strength">
+                    </div>
+                    <div class="prog-info">
+                        <div class="prog-title">Strength Training</div>
+                        <span class="prog-meta">6 weeks</span>
+                        <span class="prog-meta">Daily 1hour session</span>
+                        <div class="prog-trainer">Trainer : Stew</div>
+                        <div class="prog-price">Rupees:2500/Month</div>
+                        <button class="btn btn-subscribe">Subscribe</button>
+                    </div>
+                </div>
+
+                <div class="prog-card">
+                    <div class="prog-img-box">
+                        <div class="heart-icon"><i class="far fa-heart"></i></div>
+                        <img src="https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&w=500&q=60" alt="Yoga">
+                    </div>
+                    <div class="prog-info">
+                        <div class="prog-title">Yoga and meditation</div>
+                        <span class="prog-meta">6 weeks</span>
+                        <span class="prog-meta">Daily 1hour session</span>
+                        <div class="prog-trainer">Trainer : Thompson</div>
+                        <div class="prog-price">Rupees:2500/Month</div>
+                        <button class="btn btn-subscribe">Subscribe</button>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-col">
+                    <div class="logo-footer">
+                        <div class="logo-img"><i class="fas fa-dumbbell" style="color:#d4af37"></i></div>
+                        <span style="color:white; font-size:1.5rem; font-weight:800; color:#000;">FIT<span style="color:var(--primary-red)">NESS</span></span>
+                    </div>
+                    
+                    <div class="social-icons" style="margin-top:20px;">
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-google"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>About Us</h4>
+                    <ul>
+                        <li><a href="#">Who We Are</a></li>
+                        <li><a href="#">Our Mission</a></li>
+                        <li><a href="#">How It Works</a></li>
+                        <li><a href="#">Success</a></li>
+                        <li><a href="#">Courses</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#">Browse</a></li>
+                        <li><a href="#">Packages</a></li>
+                        <li><a href="#">Categories</a></li>
+                        <li><a href="#">Support</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Feature</h4>
+                    <ul>
+                         <li><a href="#">HIIT</a></li>
+                         <li><a href="#">Strength Yoga</a></li>
+                         <li><a href="#">Cardio</a></li>
+                         <li><a href="#">Cycling</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact & Social</h4>
+                    <p>123 saik Street, Chennai, TN</p>
+                    <p>+91-7867980-688</p>
+                    <p>Fitness@fitnesscenter.com</p>
+                    <h4 style="margin-top:20px;">Follow Us On:</h4>
+                    <div class="social-icons">
+                         <a href="#"><i class="fab fa-youtube"></i></a>
+                         <a href="#"><i class="fab fa-google"></i></a>
+                         <a href="#"><i class="fab fa-facebook"></i></a>
+                         <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2025 Fitness center. All rights reserved.<br>
+                Terms & Conditions | Privacy Policy
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

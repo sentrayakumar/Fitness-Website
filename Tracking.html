@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fitness Gym - Weekly Tracking</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- 1. VARIABLES & RESET --- */
+        :root {
+            --primary-red: #FF3B30;
+            --text-dark: #1D1D1D;
+            --text-grey: #666666;
+            --white: #ffffff;
+            --bg-light: #F9F9F9;
+            --bg-card: #ffffff;
+            --font-main: 'Open Sans', sans-serif;
+            --card-radius: 12px;
+            --success-green: #4CD964;
+            --chart-yellow: #F5A623;
+            --navy-blue: #1a2b49;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-main);
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        ul { list-style: none; }
+        img { display: block; width: 100%; height: auto; }
+
+        /* --- 2. COMMON UTILITIES --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* --- 3. HEADER --- */
+        header {
+            background: var(--white);
+            padding: 20px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .nav-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo-img {
+            width: 40px;
+            height: 40px;
+            background: #000;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #d4af37;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-menu a {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+        .nav-menu a:hover, .nav-menu a.active { color: var(--primary-red); }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .search-pill {
+            background: #fff;
+            border: 1px solid #eee;
+            border-radius: 20px;
+            padding: 5px 15px;
+            display: flex;
+            align-items: center;
+            width: 200px;
+        }
+        .search-pill input {
+            border: none;
+            outline: none;
+            width: 100%;
+            font-family: inherit;
+        }
+        
+        .user-icon img {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        /* --- 4. TRACKING PAGE SPECIFIC --- */
+        .tracking-hero-section {
+            margin-top: 100px;
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .page-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 30px;
+            color: var(--text-dark);
+        }
+
+        /* UPDATED: Hero Image Wrapper for Horizontal Shape */
+        .hero-image-wrapper {
+            max-width: 1100px; /* Increased width */
+            margin: 0 auto 50px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            /* Aspect ratio forces a wide horizontal shape (e.g., 21:9 ultra-wide) */
+            aspect-ratio: 21 / 8; 
+        }
+
+        /* UPDATED: Ensure image fills the new horizontal shape nicely */
+        .hero-image-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Crops the image to fill the wide container without distortion */
+            object-position: center 30%; /* Adjusts focus slightly up */
+        }
+
+        /* Circular Features Layout */
+        .features-circle-layout {
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto 80px;
+            min-height: 200px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            color: var(--text-dark);
+            margin: 15px;
+        }
+
+        .feature-icon-circle {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 2px solid #ccc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+        }
+
+        .feature-item.center-active {
+            width: 100%;
+            justify-content: center;
+            font-size: 1.1rem;
+            margin-top: -20px;
+            margin-bottom: 30px;
+        }
+        
+        .feature-item.center-active .feature-icon-circle {
+            border-color: var(--primary-red);
+            background: var(--primary-red);
+            width: 20px; 
+            height: 20px;
+            border: 4px solid #fbb;
+        }
+
+        /* --- 5. PROGRESS CONTENT SECTION --- */
+        .progress-content-section {
+            margin-bottom: 80px;
+        }
+
+        .section-heading-main {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 40px;
+        }
+
+        .progress-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+
+        .checklist-group {
+            margin-bottom: 40px;
+        }
+
+        .checklist-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: var(--text-dark);
+        }
+
+        .custom-checklist li {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 15px;
+            font-size: 1rem;
+            color: #444;
+        }
+
+        .check-circle {
+            min-width: 24px;
+            height: 24px;
+            background-color: var(--success-green);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.8rem;
+            margin-top: 2px;
+        }
+
+        .dashboard-card {
+            background: var(--white);
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        .dashboard-header {
+            text-align: right;
+            margin-bottom: 20px;
+        }
+
+        .dashboard-title {
+            color: var(--navy-blue);
+            font-weight: 800;
+            font-size: 1.3rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .stats-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .stat-item {
+            background: #f4f8fb;
+            padding: 10px 15px;
+            border-radius: 8px;
+            text-align: center;
+            flex: 1;
+            min-width: 80px;
+        }
+
+        .stat-icon { font-size: 1rem; margin-bottom: 5px; }
+        .stat-label { font-size: 0.75rem; color: #888; display: block; }
+        .stat-value { font-weight: 700; font-size: 0.95rem; color: var(--text-dark); }
+
+        .chart-container {
+            position: relative;
+            height: 200px;
+            border-left: 1px solid #eee;
+            border-bottom: 1px solid #eee;
+            margin-top: 20px;
+            padding: 10px;
+        }
+
+        .y-axis {
+            position: absolute;
+            left: -30px;
+            top: 0;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            font-size: 0.7rem;
+            color: #999;
+        }
+
+        .x-axis {
+            position: absolute;
+            bottom: -25px;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.7rem;
+            color: #999;
+        }
+
+        .chart-line-img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 150" fill="none" stroke="%23F5A623" stroke-width="3"><polyline points="10,120 50,90 90,80 130,100 170,50 210,60 250,30 290,40" /><circle cx="10" cy="120" r="4" fill="%23F5A623"/><circle cx="50" cy="90" r="4" fill="%23F5A623"/><circle cx="90" cy="80" r="4" fill="%23F5A623"/><circle cx="130" cy="100" r="4" fill="%23F5A623"/><circle cx="170" cy="50" r="4" fill="%23F5A623"/><circle cx="210" cy="60" r="4" fill="%23F5A623"/><circle cx="250" cy="30" r="4" fill="%23F5A623"/><circle cx="290" cy="40" r="4" fill="%23F5A623"/></svg>');
+            background-repeat: no-repeat;
+            background-position: center bottom;
+            background-size: 100% 80%;
+        }
+
+        /* --- 6. FOOTER --- */
+        footer {
+            background: #f4f4f4;
+            color: #333;
+            padding: 60px 0 20px;
+            font-size: 0.9rem;
+            border-top: 1px solid #ddd;
+        }
+
+        .footer-top {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h4 { color: #000; margin-bottom: 20px; font-size: 1.1rem; font-weight: 700; }
+        .footer-col ul li { margin-bottom: 12px; }
+        .footer-col ul li a:hover { color: var(--primary-red); }
+
+        .logo-footer {
+             display: flex;
+             align-items: center;
+             gap: 10px;
+             font-weight: 800;
+             font-size: 1.5rem;
+             margin-bottom: 15px;
+        }
+
+        .social-icons a {
+            display: inline-flex;
+            width: 30px;
+            height: 30px;
+            color: #000;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+            font-size: 1.2rem;
+        }
+        .social-icons a:hover { color: var(--primary-red); }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+            color: #666;
+            font-size: 0.8rem;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 992px) {
+            .nav-menu, .search-pill { display: none; }
+            .features-circle-layout { justify-content: center; gap: 20px; }
+            .progress-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container nav-wrapper">
+            <div class="logo">
+                <div class="logo-img"><i class="fas fa-dumbbell"></i></div>
+                <span>FIT<span style="color:var(--primary-red)">NESS</span></span>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="index.html">Home</a>
+                <a href="programs.html">Programs</a>
+                <a href="#" class="active">Tracking</a>
+                <a href="subscription.html">Subscriptions</a>
+                <a href="Blog.html">Blogs</a>
+                <a href="Condact Page.html">Contact Us</a>
+            </nav>
+
+            <div class="header-right">
+                <div class="search-pill">
+                    <input type="text" placeholder="Search programs...">
+                    <i class="fas fa-search" style="color:#999"></i>
+                </div>
+                <div class="user-icon">
+                    <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="User">
+                </div>
+                <i class="far fa-heart" style="cursor:pointer;"></i>
+                <i class="fas fa-bell" style="cursor:pointer;"></i>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        
+        <section class="tracking-hero-section">
+            <h1 class="page-title">Weekly progress tracking</h1>
+            <div class="hero-image-wrapper">
+                <img src="https://media.istockphoto.com/id/2215438850/photo/man-use-smart-watch-for-health-care-technology-monitoring-ai-analysis-body-to-report-and.jpg?s=2048x2048&w=is&k=20&c=vDfAnbuJAAql3QBW987_qrOWmaEJwzlyyb0JvpABzZ8=" alt="Fitness Tracking App Horizontal">
+            </div>
+
+            <div class="features-circle-layout">
+                <div class="feature-item">
+                    <div class="feature-icon-circle"></div>
+                    <span>Daily Guided Workouts</span>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon-circle"></div>
+                    <span>Nutrition & Meal Plans</span>
+                </div>
+
+                <div class="feature-item center-active">
+                    <div class="feature-icon-circle"></div>
+                    <span>Weekly Progress Tracking</span>
+                </div>
+
+                <div class="feature-item">
+                    <div class="feature-icon-circle"></div>
+                    <span>Motivational Challenges</span>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon-circle"></div>
+                    <span>Expert Tips & Coaching</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="progress-content-section">
+            <h2 class="section-heading-main">Weekly Progress Tracking</h2>
+            
+            <div class="progress-grid">
+                <div class="left-col">
+                    <div class="checklist-group">
+                        <h3 class="checklist-title">Initial Assessment & Goal Setting</h3>
+                        <ul class="custom-checklist">
+                            <li>
+                                <div class="check-circle"><i class="fas fa-check"></i></div>
+                                <span>Baseline fitness test (strength, endurance, flexibility)</span>
+                            </li>
+                            <li>
+                                <div class="check-circle"><i class="fas fa-check"></i></div>
+                                <span>Body measurements (weight, BMI, waist/hip ratio)</span>
+                            </li>
+                            <li>
+                                <div class="check-circle"><i class="fas fa-check"></i></div>
+                                <span>Personalized goal setup (e.g., lose 5kg in 4 weeks)</span>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div class="checklist-group">
+                        <h3 class="checklist-title">Performance Milestones</h3>
+                        <ul class="custom-checklist">
+                            <li>
+                                <div class="check-circle"><i class="fas fa-check"></i></div>
+                                <span>7-day streaks</span>
+                            </li>
+                            <li>
+                                <div class="check-circle"><i class="fas fa-check"></i></div>
+                                <span>New personal records (e.g., 30-min HIIT without stopping)</span>
+                            </li>
+                            <li>
+                                <div class="check-circle"><i class="fas fa-check"></i></div>
+                                <span>Nutrition adherence for 5 consecutive days</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="right-col">
+                    <div class="dashboard-card">
+                        <div class="dashboard-header">
+                            <h3 class="dashboard-title">WEEKLY PROGRESS</h3>
+                        </div>
+                        
+                        <div class="stats-row">
+                            <div class="stat-item">
+                                <i class="fas fa-weight-scale stat-icon" style="color:#5DADE2;"></i>
+                                <span class="stat-label">Weight</span>
+                                <span class="stat-value">-0.4 kg</span>
+                            </div>
+                            <div class="stat-item">
+                                <i class="fas fa-check-double stat-icon" style="color:#48C9B0;"></i>
+                                <span class="stat-label">Workouts</span>
+                                <span class="stat-value">5/7</span>
+                            </div>
+                            <div class="stat-item">
+                                <i class="fas fa-shoe-prints stat-icon" style="color:#F5B041;"></i>
+                                <span class="stat-label">Steps</span>
+                                <span class="stat-value">56,700</span>
+                            </div>
+                            <div class="stat-item">
+                                <i class="fas fa-fire stat-icon" style="color:#EC7063;"></i>
+                                <span class="stat-label">Calories</span>
+                                <span class="stat-value">12,320</span>
+                            </div>
+                        </div>
+
+                        <div class="chart-container">
+                            <div class="y-axis">
+                                <span>3,000</span>
+                                <span>2,000</span>
+                                <span>1,000</span>
+                                <span>0</span>
+                            </div>
+                            <div class="chart-line-img"></div>
+                            <div class="x-axis">
+                                <span>Sun</span>
+                                <span>Mon</span>
+                                <span>Tue</span>
+                                <span>Wed</span>
+                                <span>Thu</span>
+                                <span>Fri</span>
+                                <span>Sat</span>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-col">
+                    <div class="logo-footer">
+                        <div class="logo-img"><i class="fas fa-dumbbell" style="color:#d4af37"></i></div>
+                        <span style="color:white; font-size:1.5rem; font-weight:800; color:#000;">FIT<span style="color:var(--primary-red)">NESS</span></span>
+                    </div>
+                    
+                    <div class="social-icons" style="margin-top:20px;">
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-google"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>About Us</h4>
+                    <ul>
+                        <li><a href="#">Who We Are</a></li>
+                        <li><a href="#">Our Mission</a></li>
+                        <li><a href="#">How It Works</a></li>
+                        <li><a href="#">Success</a></li>
+                        <li><a href="#">Courses</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#">Browse</a></li>
+                        <li><a href="#">Packages</a></li>
+                        <li><a href="#">Categories</a></li>
+                        <li><a href="#">Support</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Feature</h4>
+                    <ul>
+                         <li><a href="#">HIIT</a></li>
+                         <li><a href="#">Strength Yoga</a></li>
+                         <li><a href="#">Cardio</a></li>
+                         <li><a href="#">Cycling</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact & Social</h4>
+                    <p>123 saik Street, Chennai, TN</p>
+                    <p>+91-7867980-688</p>
+                    <p>Fitness@fitnesscenter.com</p>
+                    <h4 style="margin-top:20px;">Follow Us On:</h4>
+                    <div class="social-icons">
+                         <a href="#"><i class="fab fa-youtube"></i></a>
+                         <a href="#"><i class="fab fa-google"></i></a>
+                         <a href="#"><i class="fab fa-facebook"></i></a>
+                         <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2025 Fitness center. All rights reserved.<br>
+                Terms & Conditions | Privacy Policy
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

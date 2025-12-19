@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fitness Gym - Responsive Layout</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- 1. VARIABLES & RESET --- */
+        :root {
+            --primary-red: #FF3B30;
+            --primary-blue: #4A90E2;
+            --btn-dark: #111111;
+            --text-dark: #1D1D1D;
+            --text-grey: #666666;
+            --white: #ffffff;
+            --bg-light: #F9F9F9;
+            --font-main: 'Open Sans', sans-serif;
+            --card-radius: 12px;
+            --shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-main);
+            color: var(--text-dark);
+            background-color: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        ul { list-style: none; }
+        img { display: block; width: 100%; height: auto; }
+
+        /* --- 2. COMMON UTILITIES --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-header h2 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+        }
+
+        section { padding: 80px 0; }
+
+        .btn {
+            padding: 12px 30px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+        }
+
+        /* --- 3. HEADER --- */
+        header {
+            background: var(--white);
+            padding: 20px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .nav-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo-img {
+            width: 40px;
+            height: 40px;
+            background: #000;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #d4af37;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-menu a {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-dark);
+        }
+        .nav-menu a:hover, .nav-menu a.active { color: var(--primary-red); }
+
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .search-pill {
+            background: #fff;
+            border: 1px solid #eee;
+            border-radius: 20px;
+            padding: 5px 15px;
+            display: flex;
+            align-items: center;
+            width: 200px;
+        }
+        .search-pill input {
+            border: none;
+            outline: none;
+            width: 100%;
+            font-family: inherit;
+        }
+        
+        .user-icon img {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        /* --- 4. HERO SECTION (Image Updated Here) --- */
+        .hero {
+            height: 100vh;
+            margin-top: 0; 
+            /* Updated background image to match the layout vibe */
+            background: linear-gradient(to right, rgba(0,0,0,0.8), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1534438327276-14e5300c3a48?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            padding-top: 80px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            color: #ddd;
+            margin-bottom: 30px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-btn-red {
+            background-color: var(--primary-red);
+            color: var(--white);
+        }
+        .hero-btn-red:hover { background-color: #d63228; }
+
+        .hero-btn-outline {
+            border: 2px solid var(--white);
+            color: var(--white);
+            margin-left: 15px;
+            background: transparent;
+        }
+        .hero-btn-outline:hover { background: var(--white); color: #000; }
+
+        /* --- 5. WHY CHOOSE US --- */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background: var(--white);
+            padding: 15px;
+            border-radius: var(--card-radius);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        .feature-card:hover { transform: translateY(-5px); }
+
+        .feature-img-wrapper {
+            height: 160px;
+            overflow: hidden;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+        .feature-img-wrapper img { object-fit: cover; height: 100%; }
+
+        .feature-card h3 { font-size: 1.1rem; margin-bottom: 5px; }
+        .feature-card p { font-size: 0.85rem; color: var(--text-grey); }
+
+        /* --- 6. ABOUT US --- */
+        .about-section { background: #f4f6f8; }
+        .about-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+        .about-img img { border-radius: var(--card-radius); }
+        .about-text h2 { font-size: 2.5rem; margin-bottom: 20px; }
+        .about-text p { color: var(--text-grey); margin-bottom: 20px; }
+
+        /* --- 7. POPULAR PROGRAMS --- */
+        .programs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+        }
+
+        .program-card {
+            background: var(--white);
+            border-radius: var(--card-radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .red-tag {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--primary-red);
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            z-index: 2;
+        }
+
+        .program-img {
+            height: 220px;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        .program-details {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .program-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .program-desc {
+            font-size: 0.85rem;
+            color: var(--text-grey);
+            margin-bottom: 15px;
+        }
+
+        .pricing-row {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .price-new {
+            color: var(--primary-red);
+            font-weight: 800;
+            font-size: 1.1rem;
+        }
+
+        .price-old {
+            color: #999;
+            text-decoration: line-through;
+            font-size: 0.9rem;
+        }
+
+        .btn-program-dark {
+            background: #000;
+            color: white;
+            padding: 10px 0;
+            width: 100%;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            display: block;
+            text-align: center;
+        }
+        .btn-program-dark:hover { background: #333; }
+
+        /* --- 8. SUBSCRIPTION --- */
+        .subscription-section { background-color: var(--bg-light); }
+        
+        .sub-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            align-items: flex-start;
+        }
+
+        .sub-card {
+            background: var(--white);
+            padding: 40px 30px;
+            border-radius: var(--card-radius);
+            box-shadow: var(--shadow);
+            text-align: center;
+            position: relative;
+            border: 1px solid #eee;
+        }
+
+        .plan-name { font-size: 1.2rem; font-weight: 700; margin-bottom: 10px; color: var(--text-dark); }
+        .plan-price { font-size: 2.5rem; font-weight: 800; margin-bottom: 25px; }
+        
+        .plan-btn {
+            width: 100%;
+            padding: 12px;
+            color: white;
+            font-weight: 600;
+            border-radius: 6px;
+            margin-top: 20px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .features-ul { text-align: left; margin-bottom: 20px; }
+        .features-ul li {
+            margin-bottom: 12px;
+            font-size: 0.9rem;
+            color: #555;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .check-icon { color: #2ecc71; }
+        .cross-icon { color: #e74c3c; }
+
+        .sub-card.basic .plan-price { color: var(--text-dark); }
+        .sub-card.basic .plan-btn { background: #000; }
+
+        .sub-card.premium {
+            border: 2px solid var(--primary-blue);
+            transform: scale(1.05);
+            z-index: 2;
+        }
+        .sub-card.premium .plan-price { color: var(--primary-blue); }
+        .sub-card.premium .plan-btn { background: var(--primary-blue); }
+
+        .sub-card.standard .plan-price { color: var(--primary-red); }
+        .sub-card.standard .plan-btn { background: var(--primary-red); }
+
+
+        /* --- 9. TRAINERS --- */
+        .trainers-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 30px;
+        }
+
+        .trainer-card {
+            text-align: center;
+        }
+
+        .trainer-img {
+            width: 100%;
+            height: 320px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 15px;
+            filter: brightness(0.9);
+        }
+
+        .trainer-name {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary-red);
+            margin-bottom: 5px;
+        }
+
+        .trainer-role {
+            font-size: 0.9rem;
+            color: var(--text-grey);
+            font-weight: 400;
+        }
+
+        /* --- 10. FAQ --- */
+        .faq-wrapper { max-width: 800px; margin: 0 auto; }
+        
+        .faq-item {
+            background: var(--white);
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            overflow: hidden;
+        }
+
+        .faq-item summary {
+            padding: 20px;
+            font-weight: 600;
+            cursor: pointer;
+            list-style: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .faq-item summary::after { content: '\f078'; font-family: "Font Awesome 6 Free"; font-weight: 900; transition: 0.3s; }
+        .faq-item details[open] summary::after { transform: rotate(180deg); }
+        
+        .faq-body {
+            padding: 0 20px 20px;
+            color: var(--text-grey);
+            font-size: 0.95rem;
+            border-top: 1px solid #f0f0f0;
+        }
+
+        /* --- 11. FOOTER --- */
+        footer {
+            background: #000;
+            color: #ccc;
+            padding: 60px 0 20px;
+            font-size: 0.9rem;
+        }
+
+        .footer-top {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h4 { color: white; margin-bottom: 20px; font-size: 1.1rem; }
+        .footer-col ul li { margin-bottom: 12px; }
+        .footer-col ul li a:hover { color: var(--primary-red); }
+
+        .social-icons a {
+            display: inline-flex;
+            width: 36px;
+            height: 36px;
+            background: #222;
+            color: #fff;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+        .social-icons a:hover { background: var(--primary-red); }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #222;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 992px) {
+            .nav-menu, .search-pill { display: none; }
+            .sub-card.premium { transform: scale(1); }
+            .hero h1 { font-size: 2.5rem; }
+            .about-layout { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container nav-wrapper">
+            <div class="logo">
+                <div class="logo-img"><i class="fas fa-dumbbell"></i></div>
+                <span>FIT<span style="color:var(--primary-red)">NESS</span></span>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="#" class="active">Home</a>
+                <a href="Programs.html">Programs</a>
+                <a href="#">Training</a>
+                <a href="subscription.html">Subscriptions</a>
+                <a href="Blog.html">Blogs</a>
+                <a href="Condact Page.html">Contact Us</a>
+            </nav>
+
+            <div class="header-right">
+                <div class="search-pill">
+                    <input type="text" placeholder="Search program...">
+                    <i class="fas fa-search" style="color:#999"></i>
+                </div>
+                <div class="user-icon">
+                    <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="User">
+                </div>
+                <i class="far fa-heart" style="cursor:pointer;"></i>
+                <i class="fas fa-shopping-bag" style="cursor:pointer;"></i>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Transform Your Body<br>Lead Your Life</h1>
+            <p>Achieve your best physical form with our professional training programs designed for results.</p>
+            <div>
+                <button class="btn hero-btn-red">Get Started</button>
+                <button class="btn hero-btn-outline">Login <i class="fas fa-chevron-right" style="font-size:0.8rem"></i></button>
+            </div>
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="container">
+            <div class="section-header">
+                <h2>Why Choose Us</h2>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1599058945522-28d584b6f0ff?auto=format&fit=crop&w=500&q=60" alt="Trainers">
+                    </div>
+                    <h3>Expert Trainers</h3>
+                    <p>Learn from the best in the field.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=500&q=60" alt="Workouts">
+                    </div>
+                    <h3>Total Body</h3>
+                    <p>Comprehensive workout plans.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?auto=format&fit=crop&w=500&q=60" alt="Flexible">
+                    </div>
+                    <h3>Flexible Schedule</h3>
+                    <p>Train whenever you want.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1574680096145-d05b474e2155?auto=format&fit=crop&w=500&q=60" alt="Community">
+                    </div>
+                    <h3>Support Community</h3>
+                    <p>You are never alone.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="about-section">
+        <div class="container about-layout">
+            <div class="about-img">
+                <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=800&q=80" alt="Gym Interior">
+            </div>
+            <div class="about-text">
+                <h2>About Us</h2>
+                <p>We are dedicated to helping you unlock your full potential. Our gym offers state-of-the-art equipment, a motivating environment, and a community that pushes you to be better every single day.</p>
+                <button class="btn hero-btn-red">Read More</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="programs">
+        <div class="container">
+            <div class="section-header">
+                <h2>Popular Programs</h2>
+            </div>
+            <div class="programs-grid">
+                <div class="program-card">
+                    <div class="red-tag"><i class="fas fa-fire"></i></div>
+                    <img src="https://images.unsplash.com/photo-1518611012118-696072aa579a?auto=format&fit=crop&w=500&q=60" class="program-img" alt="Yoga">
+                    <div class="program-details">
+                        <div class="program-title">Yoga for Beginners</div>
+                        <div class="program-desc">Find your balance</div>
+                        <div class="pricing-row">
+                            <span class="price-new">$30.00</span>
+                            <span class="price-old">$50.00</span>
+                        </div>
+                        <button class="btn-program-dark">Join Now</button>
+                    </div>
+                </div>
+
+                <div class="program-card">
+                    <div class="red-tag"><i class="fas fa-dumbbell"></i></div>
+                    <img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?auto=format&fit=crop&w=500&q=60" class="program-img" alt="Body Building">
+                    <div class="program-details">
+                        <div class="program-title">Body Building</div>
+                        <div class="program-desc">Build serious muscle</div>
+                        <div class="pricing-row">
+                            <span class="price-new">$40.00</span>
+                            <span class="price-old">$60.00</span>
+                        </div>
+                        <button class="btn-program-dark">Join Now</button>
+                    </div>
+                </div>
+
+                <div class="program-card">
+                    <div class="red-tag"><i class="fas fa-running"></i></div>
+                    <img src="https://images.unsplash.com/photo-1546483875-ad9014c88eba?auto=format&fit=crop&w=500&q=60" class="program-img" alt="Cardio">
+                    <div class="program-details">
+                        <div class="program-title">Intense Cardio</div>
+                        <div class="program-desc">Burn fat fast</div>
+                        <div class="pricing-row">
+                            <span class="price-new">$35.00</span>
+                            <span class="price-old">$55.00</span>
+                        </div>
+                        <button class="btn-program-dark">Join Now</button>
+                    </div>
+                </div>
+
+                <div class="program-card">
+                    <div class="red-tag"><i class="fas fa-heartbeat"></i></div>
+                    <img src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=500&q=60" class="program-img" alt="Crossfit">
+                    <div class="program-details">
+                        <div class="program-title">Crossfit Pro</div>
+                        <div class="program-desc">Endurance training</div>
+                        <div class="pricing-row">
+                            <span class="price-new">$50.00</span>
+                            <span class="price-old">$80.00</span>
+                        </div>
+                        <button class="btn-program-dark">Join Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="subscription-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Subscription</h2>
+            </div>
+            <div class="sub-grid">
+                
+                <div class="sub-card basic">
+                    <div class="plan-name">Basic Plan</div>
+                    <div class="plan-price">$20/mo</div>
+                    <ul class="features-ul">
+                        <li><i class="fas fa-check-circle check-icon"></i> 5 Hours of exercises</li>
+                        <li><i class="fas fa-check-circle check-icon"></i> Free consultation</li>
+                        <li><i class="fas fa-times-circle cross-icon"></i> Personal Trainer</li>
+                        <li><i class="fas fa-times-circle cross-icon"></i> Access to pool</li>
+                    </ul>
+                    <button class="plan-btn">Select Plan</button>
+                </div>
+
+                <div class="sub-card premium">
+                    <div class="plan-name">Premium Plan</div>
+                    <div class="plan-price">$35/mo</div>
+                    <ul class="features-ul">
+                        <li><i class="fas fa-check-circle check-icon"></i> 8 Hours of exercises</li>
+                        <li><i class="fas fa-check-circle check-icon"></i> Free consultation</li>
+                        <li><i class="fas fa-check-circle check-icon"></i> Personal Trainer</li>
+                        <li><i class="fas fa-check-circle check-icon"></i> Access to pool</li>
+                    </ul>
+                    <button class="plan-btn">Select Plan</button>
+                </div>
+
+                <div class="sub-card standard">
+                    <div class="plan-name">Standard Plan</div>
+                    <div class="plan-price">$25/mo</div>
+                    <ul class="features-ul">
+                        <li><i class="fas fa-check-circle check-icon"></i> 6 Hours of exercises</li>
+                        <li><i class="fas fa-check-circle check-icon"></i> Free consultation</li>
+                        <li><i class="fas fa-check-circle check-icon"></i> Personal Trainer</li>
+                        <li><i class="fas fa-times-circle cross-icon"></i> Access to pool</li>
+                    </ul>
+                    <button class="plan-btn">Select Plan</button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="trainers">
+        <div class="container">
+            <div class="section-header">
+                <h2>Our Trainers</h2>
+            </div>
+            <div class="trainers-grid">
+                <div class="trainer-card">
+                    <img src="https://images.unsplash.com/photo-1567013127542-490d757e51fc?auto=format&fit=crop&w=400&q=60" class="trainer-img" alt="Emma">
+                    <div class="trainer-name">Emma Thompson</div>
+                    <div class="trainer-role">Yoga Instructor</div>
+                </div>
+                <div class="trainer-card">
+                    <img src="https://images.unsplash.com/photo-1611672585731-fa10603fb9e0?auto=format&fit=crop&w=400&q=60" class="trainer-img" alt="John">
+                    <div class="trainer-name">John Carter</div>
+                    <div class="trainer-role">Body Building</div>
+                </div>
+                <div class="trainer-card">
+                    <img src="https://images.unsplash.com/photo-1594381898411-846e7d193883?auto=format&fit=crop&w=400&q=60" class="trainer-img" alt="Sophia">
+                    <div class="trainer-name">Sophia Lewis</div>
+                    <div class="trainer-role">Nutritionist</div>
+                </div>
+                <div class="trainer-card">
+                    <img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?auto=format&fit=crop&w=400&q=60" class="trainer-img" alt="David">
+                    <div class="trainer-name">David Thomson</div>
+                    <div class="trainer-role">Crossfit Expert</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="faq">
+        <div class="container faq-wrapper">
+            <div class="section-header">
+                <h2>Frequently Asked Questions (FAQ)</h2>
+            </div>
+            
+            <div class="faq-item">
+                <details>
+                    <summary>1. Do I need to be fit before joining?</summary>
+                    <div class="faq-body">Not at all! Our programs cater to all fitness levels.</div>
+                </details>
+            </div>
+            <div class="faq-item">
+                <details>
+                    <summary>2. What types of classes do you offer?</summary>
+                    <div class="faq-body">We offer Yoga, Cardio, HIIT, Strength training, and Crossfit.</div>
+                </details>
+            </div>
+            <div class="faq-item">
+                <details>
+                    <summary>3. Can I try a class before committing?</summary>
+                    <div class="faq-body">Yes, we offer a free one-day pass for new members.</div>
+                </details>
+            </div>
+            <div class="faq-item">
+                <details>
+                    <summary>4. What equipment do I need for online classes?</summary>
+                    <div class="faq-body">Usually just a mat, but some classes might require dumbbells.</div>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-col">
+                    <div class="logo" style="margin-bottom:15px; color:#fff;">
+                        <i class="fas fa-dumbbell" style="margin-right:10px; color:var(--primary-red)"></i>
+                        FIT<span>NESS</span>
+                    </div>
+                    <p>Building bodies, shaping minds.</p>
+                    <div class="social-icons" style="margin-top:20px;">
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>About Us</h4>
+                    <ul>
+                        <li><a href="#">Who we are</a></li>
+                        <li><a href="#">Our Vision</a></li>
+                        <li><a href="#">Success Stories</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#">Classes</a></li>
+                        <li><a href="#">Packages</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact</h4>
+                    <p>123 Gym Street, Chennai, TN</p>
+                    <p>+91 123 456 7890</p>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2023 Fitness Gym. All rights reserved.
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
